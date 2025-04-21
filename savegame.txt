@@ -1,0 +1,3 @@
+balance=686400
+turn=7
+buildings=Office Space:false,Office Space:false,Office Space:false,Office Space:false,Office Space:false,Office Space:false,Office Space:false,Office Space:false,Office Space:false,Office Space:false
