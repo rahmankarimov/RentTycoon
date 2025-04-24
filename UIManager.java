@@ -116,9 +116,14 @@ public class UIManager {
         gameLog.setEditable(false);
         JScrollPane logScroll = new JScrollPane(gameLog);
         frame.add(logScroll, BorderLayout.CENTER);
-
+        gameLog.setFont(new Font("Arial", Font.BOLD, 30));
+        gameLog.setBackground(new Color(45, 52, 54));
+        gameLog.setForeground(new Color(0, 195, 255));
         buildingItems = new BuildingWithIcon[]{
                 new BuildingWithIcon(new Building("Old House", 10000, 1000, 200, 0.2), "images\\old_house.png"),
+                new BuildingWithIcon(new Building("Small Flat", 25000, 2500, 400, 0.3), "images\\small_flat.png"),
+                new BuildingWithIcon(new Building("Office Space", 50000, 5000, 800, 0.4), "images\\pexels-photo-269077.jpeg"),
+                new BuildingWithIcon(new Building("Old", 10000, 1000, 200, 0.2), "images\\old_house.png"),
                 new BuildingWithIcon(new Building("Small Flat", 25000, 2500, 400, 0.3), "images\\small_flat.png"),
                 new BuildingWithIcon(new Building("Office Space", 50000, 5000, 800, 0.4), "images\\pexels-photo-269077.jpeg")
         };

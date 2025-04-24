@@ -42,8 +42,8 @@ public class GameState {
     }
 
     public String getGameStatus() {
-        return "Turn: " + turn + "\n" +
-               player.toString() + "\n" +
+        return "Turn: " + turn + "              " +
+        "              Balance: "+player.getBalance()+ "              " +
                opponent.toString();
     }
 }
