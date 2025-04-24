@@ -2,7 +2,7 @@ package model;
 
 public class GameState {
     private int turn;
-    private final int maxTurns = 15;
+    private final int maxTurns = 100;
 
     private Player player;
     private Opponent opponent;
@@ -20,7 +20,10 @@ public class GameState {
     public boolean isGameOver() {
         return turn > maxTurns;
     }
-
+    public void setTurnWithoutEvents(int targetTurn) {
+        if (targetTurn < 1) targetTurn = 1;
+        this.turn = targetTurn;
+    }
     public void nextTurn() {
         if (!isGameOver()) {
             player.collectRent();

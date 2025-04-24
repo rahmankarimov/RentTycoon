@@ -8,16 +8,16 @@ public class Player {
 
 
     private int lastRent = 0;
-private int lastMaintenance = 0;
+    private int lastMaintenance = 0;
 
 
-public int getLastRent() {
-    return lastRent;
-}
+    public int getLastRent() {
+        return lastRent;
+    }
 
-public int getLastMaintenance() {
-    return lastMaintenance;
-}
+    public int getLastMaintenance() {
+        return lastMaintenance;
+    }
 
     public Player(int startingBalance) {
         this.balance = startingBalance;
@@ -48,12 +48,22 @@ public int getLastMaintenance() {
         }
         return false;
     }
-
+    
     public boolean upgradeBuilding(Building building) {
-        if (buildings.contains(building) && !building.isUpgraded()) {
+        boolean ok = false;
+        int idx = -1;
+        for(int i = 0; i < buildings.size(); i++){
+            Building x = buildings.get(i);
+            if(x.getName() == building.getName() && x.isUpgraded() == false){
+                ok = true;
+                idx = i;
+                break;
+            }
+        }
+        if (ok) {
             int upgradeCost = building.getCost() / 2;
             if (balance >= upgradeCost) {
-                if (building.upgrade()) {
+                if (buildings.get(idx).upgrade()) {
                     balance -= upgradeCost;
                     return true;
                 }
@@ -77,12 +87,18 @@ public int getLastMaintenance() {
 public void addLog(String entry) {
     logs.add(entry);
 }
-
+public void clearLog(String entry) {
+    logs.clear();
+}
 public List<String> getLogs() {
     return logs;
 }
-
-
+    public void setBalance(int nw){
+        this.balance = nw;
+    }
+    public void restoreBuilding(Building b) {
+        buildings.add(b);
+    }
     public int collectRent() {
         int totalRent = buildings.stream().mapToInt(Building::getRent).sum();
         balance += totalRent;

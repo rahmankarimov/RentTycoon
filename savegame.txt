@@ -1,3 +1,5 @@
-balance=686400
-turn=7
-buildings=Office Space:false,Office Space:false,Office Space:false,Office Space:false,Office Space:false,Office Space:false,Office Space:false,Office Space:false,Office Space:false,Office Space:false
+version=1
+player_balance=37000
+opponent_balance=47614
+turn=33
+player_buildings=Old House:true,Old House:true,Old House:false

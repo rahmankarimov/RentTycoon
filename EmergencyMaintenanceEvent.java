@@ -7,6 +7,6 @@ public class EmergencyMaintenanceEvent implements RandomEvent {
         int penalty = state.getPlayer().getBuildings().stream()
                 .mapToInt(Building::getMaintenance).sum();
         state.getPlayer().deductBalance(penalty);
-        return "🔧 Emergency Maintenance! You paid extra -" + penalty + " AZN.";
+        return "Emergency Maintenance! You paid extra -" + penalty + " AZN.";
     }
 }

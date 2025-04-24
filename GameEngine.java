@@ -1,9 +1,11 @@
+import java.util.concurrent.ThreadLocalRandom;
 import model.Building;
 import model.GameState;
+import model.Player;
 
 public class GameEngine {
-     GameState gameState;
-
+    GameState gameState;
+    private String difficulty;
     public GameEngine(GameState gameState) {
         this.gameState = gameState;
     }
@@ -11,17 +13,35 @@ public class GameEngine {
     public boolean buyBuilding(Building building) {
         return gameState.getPlayer().buyBuilding(building);
     }
+    private void applyDifficultySettings() {
+        Player player = gameState.getPlayer();
 
+        switch (difficulty) {
+            case "Easy":
+                player.setBalance(100_000);
+                break;
+            case "Medium":
+                player.setBalance(50_000);
+                break;
+            case "Hard":
+                player.setBalance(30_000);
+                break;
+        }
+    }
+    public void setDifficulty(String difficulty) {
+        this.difficulty = difficulty;
+        applyDifficultySettings();
+    }
     public boolean upgradeBuilding(Building building) {
         return gameState.getPlayer().upgradeBuilding(building);
     }
-
     public void nextTurn() {
         if (!isGameOver()) {
+            gameState.getPlayer().clearLog(getGameStatus());
             gameState.nextTurn();
-    
-            // 🔁 Random Event 20% şansla
-            if (Math.random() < 0.2) {
+            int num = ThreadLocalRandom.current().nextInt(100); // 0 to 99
+            //  Random Event 20% şansla
+            if (num >= 80) {
                 RandomEvent[] events = {
                     new BonusRentEvent(),
                     new EmergencyMaintenanceEvent(),

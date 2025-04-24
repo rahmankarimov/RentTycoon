@@ -1,4 +1,5 @@
 import javax.swing.*;
+import java.awt.event.ActionListener;
 
 import model.Building;
 import model.Player;
@@ -16,19 +17,71 @@ public class UIManager {
     private BuildingWithIcon[] buildingItems;
     private GameEngine gameEngine;
     private JLabel balanceLabel;
-private JLabel propertyCountLabel;
-private JLabel upgradedCountLabel;
-private JLabel rentLabel;
-private JLabel maintenanceLabel;
+    private JLabel propertyCountLabel;
+    private JLabel upgradedCountLabel;
+    private JLabel rentLabel;
+    private JLabel maintenanceLabel;
 
+    
 
     public UIManager(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         initialize();
     }
 
+    private JButton createLevelButton(String text, Color bgColor) {
+        JButton button = new JButton(text);
+        button.setFont(new Font("Arial", Font.BOLD, 22));
+        button.setBackground(bgColor);
+        button.setFocusPainted(false);
+        button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+        return button;
+    }
+    
+    private String showDifficultySelectionScreen() {
+        JDialog dialog = new JDialog((Frame) null, "Select Difficulty", true);
+        dialog.setSize(800, 600); // Same as your main frame
+        dialog.setLayout(new BorderLayout());
+    
+        JLabel title = new JLabel("Choose Your Challenge", SwingConstants.CENTER);
+        title.setFont(new Font("Arial", Font.BOLD, 26));
+        dialog.add(title, BorderLayout.NORTH);
+    
+        JPanel centerPanel = new JPanel(new GridLayout(1, 3, 20, 0));
+        JButton easyBtn = createLevelButton("Easy", new Color(144, 238, 144));
+        JButton mediumBtn = createLevelButton("Medium", new Color(255, 215, 0));
+        JButton hardBtn = createLevelButton("Hard", new Color(255, 99, 71));
+    
+        centerPanel.add(easyBtn);
+        centerPanel.add(mediumBtn);
+        centerPanel.add(hardBtn);
+        centerPanel.setBorder(BorderFactory.createEmptyBorder(100, 50, 100, 50));
+    
+        dialog.add(centerPanel, BorderLayout.CENTER);
+    
+        final String[] selectedLevel = {null};
+        ActionListener levelChosen = e -> {
+            selectedLevel[0] = ((JButton) e.getSource()).getText();
+            dialog.dispose();
+        };
+    
+        easyBtn.addActionListener(levelChosen);
+        mediumBtn.addActionListener(levelChosen);
+        hardBtn.addActionListener(levelChosen);
+    
+        dialog.setLocationRelativeTo(null); // center on screen
+        dialog.setVisible(true);
+    
+        return selectedLevel[0];
+    }
+    
     private void initialize() {
+        String difficulty = showDifficultySelectionScreen();
+        if (difficulty == null) {
+            System.exit(0); // If user closes the dialog
+        }
 
+        gameEngine.setDifficulty(difficulty); // You must create this method in GameEngine
         MusicPlayer musicPlayer = new MusicPlayer();
 
 
@@ -38,7 +91,7 @@ private JLabel maintenanceLabel;
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
-        // 📊 Statistik Panel
+        // Statistik Panel
         JPanel statsPanel = new JPanel(new GridLayout(5, 1));
         statsPanel.setBorder(BorderFactory.createTitledBorder("📊 Statistics"));
 
@@ -92,6 +145,7 @@ private JLabel maintenanceLabel;
         
             return panel;
         });
+        
         
 
         JScrollPane buildingScroll = new JScrollPane(buildingList);
@@ -211,7 +265,7 @@ private void refreshStatus() {
 private void showPurchaseAnimation(String buildingName, ImageIcon icon) {
     JWindow animationWindow = new JWindow();
 
-    JLabel label = new JLabel("🏠 " + buildingName + " Bought!", icon, JLabel.CENTER);
+    JLabel label = new JLabel(buildingName + " Bought!", icon, JLabel.CENTER);
     label.setHorizontalTextPosition(JLabel.CENTER);
     label.setVerticalTextPosition(JLabel.BOTTOM);
     label.setFont(new Font("Arial", Font.BOLD, 18));

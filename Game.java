@@ -4,7 +4,7 @@ import model.Player;
 
 public class Game {
     public static void main(String[] args) {
-        Player player = new Player(1000000);
+        Player player = new Player(100000);
         Opponent opponent = new Opponent(10000);
         GameState gameState = new GameState(player, opponent);
         GameEngine engine = new GameEngine(gameState);
