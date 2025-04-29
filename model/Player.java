@@ -84,15 +84,15 @@ public class Player {
     
     private List<String> logs = new ArrayList<>();
 
-public void addLog(String entry) {
-    logs.add(entry);
-}
-public void clearLog(String entry) {
-    logs.clear();
-}
-public List<String> getLogs() {
-    return logs;
-}
+    public void addLog(String entry) {
+        logs.add(entry);
+    }
+    public void clearLog(String entry) {
+        logs.clear();
+    }
+    public List<String> getLogs() {
+        return logs;
+    }
     public void setBalance(int nw){
         this.balance = nw;
     }

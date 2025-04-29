@@ -2,7 +2,7 @@ package model;
 
 public class GameState {
     private int turn;
-    private final int maxTurns = 100;
+    private final int maxTurns = 30;
 
     private Player player;
     private Opponent opponent;

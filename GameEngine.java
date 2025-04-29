@@ -71,7 +71,6 @@ public class GameEngine {
     public String getWinner() {
         int playerWorth = gameState.getPlayer().getNetWorth();
         int opponentWorth = gameState.getOpponent().getWealth();
-
         if (playerWorth > opponentWorth) {
             return "You Win! Your net worth is higher.";
         } else if (playerWorth < opponentWorth) {

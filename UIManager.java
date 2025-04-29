@@ -249,10 +249,15 @@ public class UIManager {
         
         // Building list on the left
         buildingItems = new BuildingWithIcon[]{
-                new BuildingWithIcon(new Building("Old House", 10000, 1000, 200, 0.2), "images\\old_house.png"),
-                new BuildingWithIcon(new Building("Small Flat", 25000, 2500, 400, 0.3), "images\\small_flat.png"),
-                new BuildingWithIcon(new Building("Office Space", 50000, 5000, 800, 0.4), "images\\pexels-photo-269077.jpeg")
+            new BuildingWithIcon(new Building("Old House", 10000, 1000, 400, 0.2), "images\\old_house.png"),
+            new BuildingWithIcon(new Building("Small Flat", 30000, 3000, 500, 0.18), "images\\small_flat.png"),
+            new BuildingWithIcon(new Building("Warehouse", 50000, 6000, 1000, 0.15), "images\\warehouse.png"),
+            new BuildingWithIcon(new Building("Office Space", 75000, 10000, 1500, 0.12), "images\\office_space.jpg"),
+            new BuildingWithIcon(new Building("Villa", 150000, 25000, 4000, 0.1), "images\\villa.png"),
+            new BuildingWithIcon(new Building("Luxury Penthouse", 500000, 100000, 20000, 0.08), "images\\penthouse.png"),
+            new BuildingWithIcon(new Building("Shopping Mall", 1000000, 250000, 50000, 0.06), "images\\mall.png")
         };
+        
 
         DefaultListModel<BuildingWithIcon> listModel = new DefaultListModel<>();
         for (BuildingWithIcon item : buildingItems) {
@@ -474,7 +479,7 @@ public class UIManager {
                 }
         
                 if (gameEngine.isGameOver()) {
-                    gameLog.append("🏆 Game Over! " + gameEngine.getWinner() + " \n");
+                    gameLog.append("Game Over! " + gameEngine.getWinner() + " \n");
                     showGameOverDialog(gameEngine.getWinner());
                 } else {
                     showTurnAnimation();
