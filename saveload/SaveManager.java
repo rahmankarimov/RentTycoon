@@ -1,11 +1,11 @@
+package saveload;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-import model.Building;
-import model.GameState;
-import model.Opponent;
-import model.Player;
+import buildings.*;
+import model.*;
+import core.*;
 
 public class SaveManager {
 

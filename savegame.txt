@@ -1,5 +1,5 @@
 version=1
-player_balance=1259700
-opponent_balance=1774111
-turn=101
-player_buildings=Old House:false,Old House:false,Small Flat:false,Small Flat:false,Old House:false,Old House:false,Small Flat:false,Small Flat:false,Old House:false,Old House:false,Villa:false,Luxury Penthouse:false
+player_balance=15100
+opponent_balance=21819
+turn=17
+player_buildings=Old House:false,Old House:false,Old House:false,Old House:false,Old House:false,Old House:false,Office Space:false

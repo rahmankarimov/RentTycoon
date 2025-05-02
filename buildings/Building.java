@@ -1,4 +1,5 @@
-package model;
+package buildings;
+
 public class Building {
     private final String name;
     private final int cost;
@@ -43,7 +44,6 @@ public class Building {
         }
         return false; // Already upgraded
     }
-
     @Override
     public String toString() {
         return name + (upgraded ? " (Upgraded)" : "") +

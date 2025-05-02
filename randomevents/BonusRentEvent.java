@@ -1,7 +1,8 @@
+package randomevents;
 import java.util.List;
 
-import model.Building;
-import model.GameState;
+import core.GameState;
+import buildings.Building;
 
 public class BonusRentEvent implements RandomEvent {
     @Override

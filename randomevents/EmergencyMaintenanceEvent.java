@@ -1,5 +1,6 @@
-import model.Building;
-import model.GameState;
+package randomevents;
+import core.GameState;
+import buildings.Building;
 
 public class EmergencyMaintenanceEvent implements RandomEvent {
     @Override

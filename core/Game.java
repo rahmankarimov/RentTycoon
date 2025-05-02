@@ -1,7 +1,7 @@
-import model.GameState;
+package core;
 import model.Opponent;
 import model.Player;
-
+import ui.UIManager;
 public class Game {
     public static void main(String[] args) {
         Player player = new Player(100000);

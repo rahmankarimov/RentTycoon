@@ -1,13 +1,22 @@
+package ui;
 import javax.swing.*;
 import java.awt.event.ActionListener;
-import model.Building;
+
 import model.Player;
+import music.MusicPlayer;
+import saveload.SaveManager;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.LineBorder;
+
+import buildings.Building;
+import buildings.BuildingWithIcon;
+import core.GameEngine;
+
 import java.awt.image.BufferedImage;
 import java.io.File;
 import javax.imageio.ImageIO;
@@ -37,6 +46,15 @@ public class UIManager {
     private Font boldFont;
     private BufferedImage backgroundImage;
 
+    private JLabel oldHouseCountLabel;
+    private JLabel smallFlatCountLabel;
+    private JLabel warehouseCountLabel;
+    private JLabel officeSpaceCountLabel;
+    private JLabel villaCountLabel;
+    private JLabel luxuryPenthouseCountLabel;
+    private JLabel shoppingMallCountLabel;
+    private JLabel ownedHousesLabel;
+    
     public UIManager(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         loadFonts();
@@ -214,7 +232,7 @@ public class UIManager {
 
         gameEngine.setDifficulty(difficulty);
         MusicPlayer musicPlayer = new MusicPlayer();
-        musicPlayer.playLoop("audios\\Powerful-Trap-(chosic.com).wav"); 
+        musicPlayer.playLoop("/audios/Powerful-Trap-(chosic.com).wav"); 
 
         // Main game window
         frame = new JFrame("Rent Tycoon");
@@ -249,13 +267,13 @@ public class UIManager {
         
         // Building list on the left
         buildingItems = new BuildingWithIcon[]{
-            new BuildingWithIcon(new Building("Old House", 10000, 1000, 400, 0.2), "images\\old_house.png"),
-            new BuildingWithIcon(new Building("Small Flat", 30000, 3000, 500, 0.18), "images\\small_flat.png"),
-            new BuildingWithIcon(new Building("Warehouse", 50000, 6000, 1000, 0.15), "images\\warehouse.png"),
-            new BuildingWithIcon(new Building("Office Space", 75000, 10000, 1500, 0.12), "images\\office_space.jpg"),
-            new BuildingWithIcon(new Building("Villa", 150000, 25000, 4000, 0.1), "images\\villa.png"),
-            new BuildingWithIcon(new Building("Luxury Penthouse", 500000, 100000, 20000, 0.08), "images\\penthouse.png"),
-            new BuildingWithIcon(new Building("Shopping Mall", 1000000, 250000, 50000, 0.06), "images\\mall.png")
+            new BuildingWithIcon(new Building("Old House", 10000, 1000, 400, 0.2), "/images/old_house.png"),
+            new BuildingWithIcon(new Building("Small Flat", 30000, 3000, 500, 0.18), "/images/small_flat.png"),
+            new BuildingWithIcon(new Building("Warehouse", 50000, 6000, 1000, 0.15), "/images/warehouse.png"),
+            new BuildingWithIcon(new Building("Office Space", 75000, 10000, 1500, 0.12), "/images/office_space.jpg"),
+            new BuildingWithIcon(new Building("Villa", 150000, 25000, 4000, 0.1), "/images/villa.png"),
+            new BuildingWithIcon(new Building("Luxury Penthouse", 500000, 100000, 20000, 0.08), "/images/penthouse.png"),
+            new BuildingWithIcon(new Building("Shopping Mall", 1000000, 250000, 50000, 0.06), "/images/mall.png")
         };
         
 
@@ -282,12 +300,11 @@ public class UIManager {
         // Game log in the center
         gameLog = new JTextArea();
         gameLog.setEditable(false);
-        gameLog.setFont(new Font("Consolas", Font.PLAIN, 13));
+        gameLog.setFont(new Font("Consolas", Font.PLAIN, 20));
         gameLog.setBackground(new Color(250, 250, 250));
         gameLog.setBorder(new EmptyBorder(5, 5, 5, 5));
         gameLog.setLineWrap(true);
         gameLog.setWrapStyleWord(true);
-        
         JScrollPane logScroll = new JScrollPane(gameLog);
         logScroll.setBorder(BorderFactory.createTitledBorder(
             BorderFactory.createLineBorder(PRIMARY_COLOR, 1),
@@ -340,6 +357,25 @@ public class UIManager {
         rentLabel = createStatsLabel(incomeIcon);
         maintenanceLabel = createStatsLabel(costIcon);
         
+
+        ImageIcon oldHouseIcon = createIcon("", 20);
+        ImageIcon smallFlatIcon = createIcon("", 20);
+        ImageIcon warehouseIcon = createIcon("", 20);
+        ImageIcon officeSpaceIcon = createIcon("", 20);
+        ImageIcon villaIcon = createIcon("", 20);
+        ImageIcon luxuryPenthouseIcon = createIcon("", 20);
+        ImageIcon shoppingMallIcon = createIcon("", 20);
+        ImageIcon ownedHousesIcon = createIcon("", 20);
+
+        oldHouseCountLabel = createStatsLabel(oldHouseIcon);
+        smallFlatCountLabel = createStatsLabel(smallFlatIcon);
+        warehouseCountLabel = createStatsLabel(warehouseIcon);
+        officeSpaceCountLabel = createStatsLabel(officeSpaceIcon);
+        villaCountLabel = createStatsLabel(villaIcon);
+        luxuryPenthouseCountLabel = createStatsLabel(luxuryPenthouseIcon);
+        shoppingMallCountLabel = createStatsLabel(shoppingMallIcon);
+        ownedHousesLabel = createStatsLabel(ownedHousesIcon);
+
         // Add some padding between elements
         statsPanel.add(Box.createVerticalStrut(10));
         statsPanel.add(balanceLabel);
@@ -353,6 +389,25 @@ public class UIManager {
         statsPanel.add(maintenanceLabel);
         statsPanel.add(Box.createVerticalStrut(10));
         
+        //
+        statsPanel.add(Box.createVerticalStrut(15));
+        statsPanel.add(ownedHousesLabel);
+        
+        statsPanel.add(Box.createVerticalStrut(15));
+        statsPanel.add(oldHouseCountLabel);
+        statsPanel.add(Box.createVerticalStrut(15));
+        statsPanel.add(smallFlatCountLabel);
+        statsPanel.add(Box.createVerticalStrut(15));
+        statsPanel.add(warehouseCountLabel);
+        statsPanel.add(Box.createVerticalStrut(15));
+        statsPanel.add(officeSpaceCountLabel);
+        statsPanel.add(Box.createVerticalStrut(15));
+        statsPanel.add(villaCountLabel);
+        statsPanel.add(Box.createVerticalStrut(15));
+        statsPanel.add(luxuryPenthouseCountLabel);
+        statsPanel.add(Box.createVerticalStrut(15));
+        statsPanel.add(shoppingMallCountLabel);
+
         return statsPanel;
     }
     
@@ -516,7 +571,25 @@ public class UIManager {
         upgradedCountLabel.setText("Upgraded: " + player.getBuildings().stream().filter(Building::isUpgraded).count());
         rentLabel.setText("Rent Income: " + formatMoney(player.getBuildings().stream().mapToInt(Building::getRent).sum()) + " AZN");
         maintenanceLabel.setText("Maintenance: " + formatMoney(player.getBuildings().stream().mapToInt(Building::getMaintenance).sum()) + " AZN");
-
+        long oldHouseCount = player.getBuildings().stream().filter(b -> b.getName().equals("Old House")).count();
+        long smallFlatCount = player.getBuildings().stream().filter(b -> b.getName().equals("Small Flat")).count();
+        long warehouseCount = player.getBuildings().stream().filter(b -> b.getName().equals("Warehouse")).count();
+        long officeSpaceCount = player.getBuildings().stream().filter(b -> b.getName().equals("Office Space")).count();
+        long villaCount = player.getBuildings().stream().filter(b -> b.getName().equals("Villa")).count();
+        long luxuryPenthouseCount = player.getBuildings().stream().filter(b -> b.getName().equals("Luxury Penthouse")).count();
+        long shoppingMallCount = player.getBuildings().stream().filter(b -> b.getName().equals("Shopping Mall")).count();
+        ownedHousesLabel.setText("Owned Houses");
+        ownedHousesLabel.setHorizontalAlignment(SwingConstants.CENTER); // Center text
+        ownedHousesLabel.setFont(new Font("SansSerif", Font.BOLD, 14)); // Bold, larger font
+        ownedHousesLabel.setForeground(new Color(30, 122, 214)); 
+        ownedHousesLabel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 20));
+        oldHouseCountLabel.setText("Old House: " + oldHouseCount);
+        smallFlatCountLabel.setText("Small Flat: " + smallFlatCount);
+        warehouseCountLabel.setText("Warehouse: " + warehouseCount);
+        officeSpaceCountLabel.setText("Office Space: " + officeSpaceCount);
+        villaCountLabel.setText("Villa: " + villaCount);
+        luxuryPenthouseCountLabel.setText("Luxury Penthouse: " + luxuryPenthouseCount);
+        shoppingMallCountLabel.setText("Shopping Mall: " + shoppingMallCount);
         statusLabel.setText(gameEngine.getGameStatus());
         
         // Auto scroll to bottom of game log
@@ -721,7 +794,8 @@ public class UIManager {
         private JLabel nameLabel = new JLabel();
         private JLabel priceLabel = new JLabel();
         private JLabel rentLabel = new JLabel();
-        
+        private JLabel maintenanceLabel = new JLabel();
+
         public BuildingListRenderer() {
             setLayout(new BorderLayout(10, 5));
             setBorder(new EmptyBorder(8, 8, 8, 8));
@@ -738,11 +812,15 @@ public class UIManager {
             rentLabel.setFont(normalFont);
             rentLabel.setForeground(ACCENT_COLOR);
             
-            JPanel textPanel = new JPanel(new GridLayout(3, 1));
+            maintenanceLabel.setFont(normalFont);
+            maintenanceLabel.setForeground(new Color(255, 186, 0));
+
+            JPanel textPanel = new JPanel(new GridLayout(4, 1));
             textPanel.setOpaque(false);
             textPanel.add(nameLabel);
             textPanel.add(priceLabel);
             textPanel.add(rentLabel);
+            textPanel.add(maintenanceLabel);
             
             add(iconLabel, BorderLayout.WEST);
             add(textPanel, BorderLayout.CENTER);
@@ -763,7 +841,7 @@ public class UIManager {
             nameLabel.setText(building.getName());
             priceLabel.setText("Price: " + formatMoney(building.getCost()) + " AZN");
             rentLabel.setText("Rent: " + formatMoney(building.getRent()) + " AZN");
-            
+            maintenanceLabel.setText("Maintenance: " + formatMoney(building.getMaintenance()) + " AZN");
             // Highlight if selected
             if (isSelected) {
                 setBackground(new Color(230, 240, 250));

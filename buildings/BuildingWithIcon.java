@@ -1,6 +1,5 @@
+package buildings;
 import javax.swing.*;
-
-import model.Building;
 
 import java.awt.*;
 

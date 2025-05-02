@@ -1,7 +1,7 @@
 package model;
 import java.util.ArrayList;
 import java.util.List;
-
+import buildings.Building;
 public class Player {
     private int balance;
     private List<Building> buildings;
@@ -113,7 +113,7 @@ public class Player {
 
     public int getNetWorth() {
         int buildingValue = buildings.stream().mapToInt(Building::getCost).sum();
-        return balance + buildingValue;
+        return balance + (int) (buildingValue * 0.7);
     }
 
     @Override

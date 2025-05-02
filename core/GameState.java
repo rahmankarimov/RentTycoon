@@ -1,8 +1,11 @@
-package model;
+package core;
+
+import model.Opponent;
+import model.Player;
 
 public class GameState {
     private int turn;
-    private final int maxTurns = 30;
+    private final int maxTurns = 50;
 
     private Player player;
     private Opponent opponent;

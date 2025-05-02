@@ -1,5 +1,5 @@
-import model.GameState;
-
+package randomevents;
+import core.GameState;
 public class KamranBoostEvent implements RandomEvent {
     @Override
     public String apply(GameState state) {

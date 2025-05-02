@@ -1,10 +1,16 @@
+package core;
 import java.util.concurrent.ThreadLocalRandom;
-import model.Building;
-import model.GameState;
+
+import buildings.Building;
 import model.Player;
+import randomevents.BonusRentEvent;
+import randomevents.EarthquakeEvent;
+import randomevents.EmergencyMaintenanceEvent;
+import randomevents.KamranBoostEvent;
+import randomevents.RandomEvent;
 
 public class GameEngine {
-    GameState gameState;
+    public GameState gameState;
     private String difficulty;
     public GameEngine(GameState gameState) {
         this.gameState = gameState;

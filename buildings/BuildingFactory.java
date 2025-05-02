@@ -1,5 +1,4 @@
-import model.Building;
-
+package buildings;
 public class BuildingFactory {
     public static Building createBuildingByName(String name) {
         switch (name) {
