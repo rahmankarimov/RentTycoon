@@ -220,6 +220,8 @@ class DifficultySelectionScreen {
 }
 
 class UI {
+    -JFrame frame;
+    -JTextArea gameLog;
     +String formatMoney(amount: int): String
     +void showPurchaseAnimation(buildingName: String, icon: ImageIcon)
     +void showTurnAnimation()
@@ -235,8 +237,9 @@ UI --> GameState
 UI --> Player 
 UI --> BuildingWithIcon 
 UI --> Building 
-
-
+UI --> RandomEvent
+UI --> DifficultySelectionScreen
+UI --> MusicPlayer
 
 ```
 
