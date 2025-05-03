@@ -2,7 +2,7 @@
 
 **Rent Tycoon** is a property management game built with Java and Swing, where players buy, upgrade, and manage buildings while competing against a wealthy opponent—Kamran Holding.
 
-#  Github Repository URL
+##  Github Repository URL
 https://github.com/ADA-SITE-CSCI-1202/team-project-team_13
 
 ---
