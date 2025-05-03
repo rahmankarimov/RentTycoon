@@ -20,6 +20,8 @@
   - **EarthquakeEvent** – you lose a random building.  
   - **EmergencyMaintenanceEvent** – sudden high maintenance costs.  
   - **KamranBoostEvent** – your opponent gains wealth.
+  - **MarketCrashEvent** – your total property value drops, causing significant financial loss.
+  - **PropertyTaxEvent** – you pay extra tax based on your property portfolio value.
 
 - 🧠 **Opponent: Kamran Holding**  
   Competes with passive wealth growth and score comparison.
@@ -45,7 +47,8 @@
 
 - Java 17
 - Java Swing (UI)
-- OOP Principles
+- OOP Principles, 
+- Exception Handling
 - Java Stream API & Lambda
 - File I/O for Save/Load 
 
@@ -156,11 +159,19 @@ class EmergencyMaintenanceEvent {
 class KamranBoostEvent {
     +String apply(GameState state)
 }
+class MarketCrashEvent {
+    +String apply(GameState state)
+}
+class PropertyTaxEvent {
+    +String apply(GameState state)
+}
 
 RandomEvent <|.. BonusRentEvent
 RandomEvent <|.. EarthquakeEvent
 RandomEvent <|.. EmergencyMaintenanceEvent
 RandomEvent <|.. KamranBoostEvent
+RandomEvent <|.. MarketCrashEvent
+RandomEvent <|.. PropertyTaxEvent
 
 %% ===== buildings package =====
 class Building {

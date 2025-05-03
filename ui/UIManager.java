@@ -21,6 +21,10 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import javax.imageio.ImageIO;
 
+/**
+ * Manages the user interface for the Rent Tycoon game.
+ * Handles all UI components, user interactions, and visual feedback.
+ */
 public class UIManager {
     // Color scheme
     private static final Color PRIMARY_COLOR = new Color(41, 128, 185); // Blue
@@ -55,6 +59,12 @@ public class UIManager {
     private JLabel shoppingMallCountLabel;
     private JLabel ownedHousesLabel;
     
+    /**
+     * Constructs a UIManager with the specified game engine.
+     * Initializes the UI components and sets up the game interface.
+     *
+     * @param gameEngine The game engine that manages game logic and state
+     */
     public UIManager(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         loadFonts();
@@ -62,6 +72,9 @@ public class UIManager {
         initialize();
     }
 
+    /**
+     * Loads custom or fallback fonts for consistent UI appearance.
+     */
     private void loadFonts() {
         try {
             // Create fonts - use system fonts as fallback if custom fonts aren't available
@@ -77,6 +90,10 @@ public class UIManager {
         }
     }
 
+    /**
+     * Attempts to load the background image for the UI.
+     * If loading fails, the application will use fallback styling.
+     */
     private void loadBackgroundImage() {
         try {
             // Try to load a background image - you'll need to create or provide this file
@@ -87,6 +104,13 @@ public class UIManager {
         }
     }
 
+    /**
+     * Creates a styled button with consistent appearance.
+     * 
+     * @param text Text to display on the button
+     * @param bgColor Background color for the button
+     * @return A styled JButton component
+     */
     private JButton createStyledButton(String text, Color bgColor) {
         JButton button = new JButton(text);
         button.setFont(boldFont);
@@ -119,6 +143,13 @@ public class UIManager {
         return button;
     }
     
+    /**
+     * Creates a panel with background image support.
+     * The panel will show the background image with a semi-transparent overlay.
+     * 
+     * @param layout The layout manager to use for the panel
+     * @return A JPanel with background image support
+     */
     private JPanel createTransparentPanel(LayoutManager layout) {
         JPanel panel = new JPanel(layout) {
             @Override
@@ -134,6 +165,11 @@ public class UIManager {
         return panel;
     }
     
+    /**
+     * Displays the difficulty selection screen and returns the user's choice.
+     * 
+     * @return The selected difficulty level (Easy, Medium, or Hard)
+     */
     private String showDifficultySelectionScreen() {
         JDialog dialog = new JDialog((Frame) null, "Rent Tycoon - Select Difficulty", true);
         dialog.setSize(800, 600);
@@ -188,6 +224,14 @@ public class UIManager {
         return selectedLevel[0];
     }
     
+    /**
+     * Creates a styled button for the difficulty selection screen.
+     * 
+     * @param text Button text (difficulty level)
+     * @param color Button background color
+     * @param tooltip Tooltip text describing the difficulty
+     * @return A styled JButton for the difficulty selection
+     */
     private JButton createDifficultyButton(String text, Color color, String tooltip) {
         JPanel buttonPanel = new JPanel(new BorderLayout());
         buttonPanel.setOpaque(false);
@@ -224,6 +268,10 @@ public class UIManager {
         return button;
     }
     
+    /**
+     * Initializes the main game interface after difficulty selection.
+     * Sets up all UI components and starts the game.
+     */
     private void initialize() {
         String difficulty = showDifficultySelectionScreen();
         if (difficulty == null) {
@@ -331,6 +379,11 @@ public class UIManager {
         frame.setVisible(true);
     }
     
+    /**
+     * Creates the statistics panel that displays game financial information.
+     * 
+     * @return A configured JPanel containing financial statistics
+     */
     private JPanel createStatsPanel() {
         JPanel statsPanel = new JPanel();
         statsPanel.setLayout(new BoxLayout(statsPanel, BoxLayout.Y_AXIS));
@@ -411,6 +464,13 @@ public class UIManager {
         return statsPanel;
     }
     
+    /**
+     * Creates an icon from an emoji or text character.
+     * 
+     * @param emoji The emoji or text to convert to an icon
+     * @param size The size of the icon
+     * @return An ImageIcon containing the rendered emoji
+     */
     private ImageIcon createIcon(String emoji, int size) {
         JLabel label = new JLabel(emoji);
         label.setFont(new Font("Segoe UI Emoji", Font.PLAIN, size));
@@ -422,6 +482,12 @@ public class UIManager {
         return new ImageIcon(image);
     }
     
+    /**
+     * Creates a styled label for statistics display.
+     * 
+     * @param icon The icon to display with the label
+     * @return A configured JLabel for statistics
+     */
     private JLabel createStatsLabel(ImageIcon icon) {
         JLabel label = new JLabel();
         label.setFont(new Font("Segoe UI", Font.PLAIN, 16));
@@ -430,6 +496,11 @@ public class UIManager {
         return label;
     }
     
+    /**
+     * Creates the control panel with game action buttons.
+     * 
+     * @return A configured JPanel containing game control buttons
+     */
     private JPanel createControlPanel() {
         JPanel controlPanel = new JPanel();
         controlPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 10));
@@ -564,6 +635,10 @@ public class UIManager {
         return controlPanel;
     }
     
+    /**
+     * Updates all UI elements to reflect the current game state.
+     * This should be called after any action that changes the game state.
+     */
     private void refreshStatus() {
         Player player = gameEngine.gameState.getPlayer();
         balanceLabel.setText("Balance: " + formatMoney(player.getBalance()) + " AZN");
@@ -596,6 +671,13 @@ public class UIManager {
         gameLog.setCaretPosition(gameLog.getDocument().getLength());
     }
     
+    /**
+     * Formats a monetary amount for display.
+     * Large numbers are converted to K (thousands) or M (millions) format.
+     *
+     * @param amount The amount to format
+     * @return A formatted string representation of the amount
+     */
     private String formatMoney(int amount) {
         if (amount >= 1000000) {
             return String.format("%.2fM", amount / 1000000.0);
@@ -606,6 +688,13 @@ public class UIManager {
         }
     }
     
+    /**
+     * Displays an animation when a property is purchased.
+     * Shows a temporary window with the building name and icon.
+     *
+     * @param buildingName Name of the purchased building
+     * @param icon Icon representing the building
+     */
     private void showPurchaseAnimation(String buildingName, ImageIcon icon) {
         JWindow animationWindow = new JWindow();
         animationWindow.setBackground(new Color(0, 0, 0, 0));
@@ -675,6 +764,10 @@ public class UIManager {
         fadeTimer.start();
     }
     
+    /**
+     * Displays an animation when moving to the next turn.
+     * Shows a temporary window with turn transition information.
+     */
     private void showTurnAnimation() {
         JWindow animationWindow = new JWindow();
         animationWindow.setBackground(new Color(0, 0, 0, 0));
@@ -709,6 +802,13 @@ public class UIManager {
         new Timer(1500, e -> animationWindow.dispose()).start();
     }
     
+    /**
+     * Displays a notification message to the user.
+     * Shows a temporary window with a message in the specified color.
+     *
+     * @param message The message to display
+     * @param color The color of the notification background
+     */
     private void showNotification(String message, Color color) {
         JWindow notificationWindow = new JWindow(frame);
         
@@ -736,6 +836,11 @@ public class UIManager {
         }).start();
     }
     
+    /**
+     * Shows the game over dialog with final game statistics.
+     * 
+     * @param winner Text describing the game outcome
+     */
     private void showGameOverDialog(String winner) {
         JDialog gameOverDialog = new JDialog(frame, "Game Over", true);
         JPanel panel = new JPanel(new BorderLayout(20, 20));
@@ -769,6 +874,11 @@ public class UIManager {
         gameOverDialog.setVisible(true);
     }
     
+    /**
+     * Creates a formatted HTML summary of the final game statistics.
+     * 
+     * @return HTML string containing game statistics
+     */
     private String getGameStatsSummary() {
         Player player = gameEngine.gameState.getPlayer();
         int totalBuildings = player.getBuildings().size();
@@ -779,16 +889,30 @@ public class UIManager {
             formatMoney(player.getBalance()), totalBuildings, upgradeCount, totalTurns);
     }
 
+    /**
+     * Gets the currently selected building from the building list.
+     * 
+     * @return The selected Building object, or null if none is selected
+     */
     private Building getSelectedBuilding() {
         BuildingWithIcon selectedItem = buildingList.getSelectedValue();
         return selectedItem != null ? selectedItem.getBuilding() : null;
     }
 
+    /**
+     * Creates a deep copy of a Building object.
+     * 
+     * @param b The Building to copy
+     * @return A new Building with the same properties
+     */
     private Building copyOf(Building b) {
         return new Building(b.getName(), b.getCost(), b.getRent(), b.getMaintenance(), b.upgradeRate);
     }
     
-    // Custom renderer for the building list to make it more visually appealing
+    /**
+     * Custom renderer for the building list that displays building details with icons.
+     * Provides visual indication of building ownership and selection status.
+     */
     private class BuildingListRenderer extends JPanel implements ListCellRenderer<BuildingWithIcon> {
         private JLabel iconLabel = new JLabel();
         private JLabel nameLabel = new JLabel();
@@ -796,6 +920,9 @@ public class UIManager {
         private JLabel rentLabel = new JLabel();
         private JLabel maintenanceLabel = new JLabel();
 
+        /**
+         * Constructs a new BuildingListRenderer with the layout for displaying building information.
+         */
         public BuildingListRenderer() {
             setLayout(new BorderLayout(10, 5));
             setBorder(new EmptyBorder(8, 8, 8, 8));
@@ -826,6 +953,16 @@ public class UIManager {
             add(textPanel, BorderLayout.CENTER);
         }
         
+        /**
+         * Configures and returns a component for rendering a BuildingWithIcon in the list.
+         * 
+         * @param list The JList being rendered
+         * @param value The BuildingWithIcon to render
+         * @param index The cell index
+         * @param isSelected True if the cell is selected
+         * @param cellHasFocus True if the cell has focus
+         * @return A component configured to display the building
+         */
         @Override
         public Component getListCellRendererComponent(
                 JList<? extends BuildingWithIcon> list, BuildingWithIcon value, 
