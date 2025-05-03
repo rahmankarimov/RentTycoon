@@ -49,6 +49,16 @@
 - Java Stream API & Lambda
 - File I/O for Save/Load 
 
+## Team Allocation
+
+| Team Member               | Role         | Contribution (%) |
+|---------------------------|--------------|------------------|
+| Rahman Karimov            | Team Leader  | 33.34            |
+| Khizri Sakhrayev          | Developer    | 33.33            |
+| Susan Hajiyeva            | Designer     | 33.33            |
+| Veysal Sariyev            |              | 0                |
+
+
 ## Class Diagram
 ```mermaid
 classDiagram
