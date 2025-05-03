@@ -1,5 +1,5 @@
 version=1
-player_balance=15100
-opponent_balance=21819
-turn=17
-player_buildings=Old House:false,Old House:false,Old House:false,Old House:false,Old House:false,Old House:false,Office Space:false
+player_balance=4840
+opponent_balance=13399
+turn=7
+player_buildings=Old House:false,Old House:false,Old House:false

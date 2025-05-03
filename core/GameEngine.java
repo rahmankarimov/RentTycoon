@@ -48,7 +48,7 @@ public class GameEngine {
                 kamranBoostAmount = 5000; // Standard boost amount
                 break;
             case "Hard":
-                player.setBalance(25_000); // Even less starting money
+                player.setBalance(30000);
                 randomEventChance = 35; // 35% chance for random events
                 kamranBoostAmount = 8000; // Higher boost amount
                 
